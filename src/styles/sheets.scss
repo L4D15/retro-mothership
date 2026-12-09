@@ -1091,17 +1091,49 @@ body.retro-mothership-accent-sheet .mosh.sheet {
     .sheet-body {
         flex: 1 0 auto;
         height: auto !important;
+        display: flex;
+        flex-direction: column;
     }
 
+    // Column chain body > tab > editor > content, so the description (read or being
+    // edited) fills whatever height the body has left instead of only its text.
     .sheet-body .tab,
     .sheet-body .tab .editor,
     .sheet-body .tab .editor-content {
         height: auto;
         min-height: 0;
+        flex: 1 0 auto;
+    }
+
+    .sheet-body .tab.active,
+    .sheet-body .tab .editor {
+        display: flex;
+        flex-direction: column;
     }
 
     .sheet-body .tab .editor {
         min-height: 5rem;
+    }
+
+    .sheet-body .tab .editor .editor-menu {
+        flex: 0 0 auto;
+    }
+
+    // While editing, the text scrolls inside its own box; the core gives the editor
+    // wrapper overflow: auto, which showed both scrollbars when the toolbar didn't fit.
+    .sheet-body .tab .editor:has(menu) {
+        overflow: hidden;
+    }
+
+    // The core toolbar is one absolute row of fixed height: on a narrow sheet its last
+    // buttons spilled out. Let it wrap onto a second row instead.
+    .sheet-body .tab .editor .menu-container {
+        flex: 0 0 auto;
+
+        menu {
+            position: static;
+            flex-wrap: wrap;
+        }
     }
 
     .sheet-header {
@@ -1133,6 +1165,12 @@ body.retro-mothership-accent-sheet .mosh.sheet {
 
     br {
         display: none;
+    }
+
+    // Except in the description: an empty paragraph is only a <br> (ProseMirror's
+    // trailing break), so hiding it collapses new lines made with Enter to nothing.
+    .editor br {
+        display: inline;
     }
 
     // Rows of stats in the simpler item types (items, conditions, modules...)
