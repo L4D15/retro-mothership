@@ -973,7 +973,8 @@ body.retro-mothership-accent-sheet .mosh.sheet {
     .creaturedescription {
         position: relative;
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 140px;
+        // The status column grows to fit its longest label (e.g. "Armadura")
+        grid-template-columns: minmax(0, 1fr) minmax(140px, max-content);
         gap: 6px;
         height: auto;
         min-height: 150px;
