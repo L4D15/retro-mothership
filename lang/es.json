@@ -40,6 +40,14 @@
             "Saves": "Salvaciones",
             "Status": "Estado",
             "Description": "Descripción"
+        },
+        "EmptyText": "Sin texto",
+        "Values": {
+            "Current": "Actual",
+            "Maximum": "Máximo",
+            "Minimum": "Mínimo",
+            "ArmorPoints": "Puntos de armadura",
+            "DamageReduction": "Reducción de daño"
         }
     }
 }

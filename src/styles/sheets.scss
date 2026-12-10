@@ -78,7 +78,8 @@ body.retro-mothership-accent-sheet .mosh.sheet {
 .mosh.sheet {
     &,
     * {
-        scrollbar-color: $label-color transparent;
+        // The gray of Retro Dark Theme's scrollbars, or its accent shade
+        scrollbar-color: $frame-color transparent;
     }
 
     // Tabs
@@ -107,9 +108,11 @@ body.retro-mothership-accent-sheet .mosh.sheet {
             text-transform: uppercase;
             @include no-glow;
 
+            // Bright text over a thick line, rather than a filled light block that
+            // outshone the sheet values
             &.active {
-                background: $terminal-color;
-                color: $terminal-color-inverse;
+                color: $highlight-color;
+                box-shadow: inset 0 -2px 0 $highlight-color;
                 text-decoration: none;
             }
 
@@ -145,6 +148,20 @@ body.retro-mothership-accent-sheet .mosh.sheet {
 
             .editor-content {
                 padding: 0.5rem;
+            }
+
+            // Empty text (marked by the module script), with the placeholder of the
+            // empty lists
+            .editor-content[data-empty]::before {
+                content: '— ' attr(data-empty) ' —';
+                display: block;
+                padding: 0.4rem;
+                font-family: $input-label-font;
+                font-size: 0.7rem;
+                letter-spacing: 0.1em;
+                color: $label-color;
+                text-align: center;
+                text-transform: uppercase;
             }
         }
 
@@ -188,7 +205,7 @@ body.retro-mothership-accent-sheet .mosh.sheet {
                 display: flex;
                 align-items: center;
                 gap: 3px;
-                padding-bottom: 10px;
+                padding-bottom: 14px;
             }
 
             .circle,
@@ -196,8 +213,8 @@ body.retro-mothership-accent-sheet .mosh.sheet {
                 position: relative;
                 overflow: visible;
                 flex: 0 0 auto;
-                width: 12px;
-                height: 12px;
+                width: 16px;
+                height: 16px;
                 margin: 0;
                 border: 1px solid $mutted-color;
                 border-radius: 0;
@@ -223,12 +240,12 @@ body.retro-mothership-accent-sheet .mosh.sheet {
             // Rank name under its milestone pip
             .skill_training_text {
                 position: absolute !important;
-                top: 13px !important;
+                top: 17px !important;
                 left: auto !important;
                 right: -1px;
                 line-height: 1;
                 font-family: $input-label-font;
-                font-size: 0.65rem;
+                font-size: 0.75rem;
                 color: $mutted-color !important;
                 text-transform: uppercase;
             }
@@ -338,6 +355,15 @@ body.retro-mothership-accent-sheet .mosh.sheet {
                     @include no-glow;
                 }
             }
+
+            // Send to chat, edit and delete only on the row in use
+            &:not(.item-header) .item-controls {
+                @include on-demand-controls;
+            }
+
+            &:not(.item-header):is(:hover, :focus-within) .item-controls {
+                opacity: 1;
+            }
         }
     }
 
@@ -379,6 +405,33 @@ body.retro-mothership-accent-sheet .mosh.sheet {
         }
     }
 
+    // Frames with a title (ship stats, crew...): the title set into the top border, as
+    // the panels of the character sheet
+    .circle-statwrapper,
+    .circle-statwrapper-vertical,
+    .circle-statwrapper-horizontal {
+        &:has(> .circlestattitle) {
+            position: relative;
+            margin-top: 0.6rem;
+            padding-top: 0.9rem;
+            border: $frame-border;
+        }
+
+        > .circlestattitle {
+            @include panel-title(null);
+            width: auto;
+            border: none;
+        }
+    }
+
+    // Title of the field below it (make / model / jump...): a plain label on its left,
+    // as the labels of the sheet header
+    .area-title {
+        @include vertical-field-label;
+        width: 100%;
+        border: none;
+    }
+
     .circlestatlabel {
         padding: 2px;
     }
@@ -386,7 +439,7 @@ body.retro-mothership-accent-sheet .mosh.sheet {
     .circlestattext,
     .minmaxtext {
         font-family: $input-label-font;
-        font-size: 0.75rem;
+        font-size: 0.9rem;
         font-weight: bold;
         color: $terminal-color;
         text-transform: uppercase;
@@ -452,6 +505,11 @@ body.retro-mothership-accent-sheet .mosh.sheet {
         &:hover {
             opacity: 1;
         }
+    }
+
+    // Current / maximum fuel: apart, not one word
+    .circle-statwrapper-horizontal .minmaxtopstat {
+        column-gap: 0.5rem;
     }
 
     .sbt-crew-section {
@@ -894,7 +952,6 @@ body.retro-mothership-accent-sheet .mosh.sheet {
 
         span.creaturestat {
             @include horizontal-field-label;
-            font-size: 0.7rem;
         }
 
         input.creaturestat {
@@ -1028,12 +1085,22 @@ body.retro-mothership-accent-sheet .mosh.sheet {
 
             .creature-ability-text {
                 @include sheet-text;
+
+                // The editor leaves an empty paragraph after the text
+                p:empty {
+                    display: none;
+                }
             }
 
             .item-controls {
                 position: absolute;
                 top: 0.25rem;
                 right: 0.5rem;
+                @include on-demand-controls;
+            }
+
+            &:is(:hover, :focus-within) .item-controls {
+                opacity: 1;
             }
         }
 
@@ -1078,7 +1145,10 @@ body.retro-mothership-accent-sheet .mosh.sheet {
     // of filling the window, and the window only scrolls past most of the screen. The
     // system sets the body height inline on every resize (window height - 192px); it
     // stretches to fill a window resized taller instead.
+    // Fitted to the content, but measured before images in the description load: without
+    // a floor it could open with the description cut a few lines in
     &.window-app {
+        min-height: 360px;
         max-height: 90vh;
     }
 
@@ -1961,9 +2031,11 @@ body.retro-mothership-accent-sheet .mosh.sheet {
         border-color: $mutted-color;
     }
 
+    // Chosen option: a bar on its left as well, the selection of Retro Dark Theme lists
     label:has(input:checked) .macro_window {
         background: $secondary-background;
         border-color: $terminal-color;
+        box-shadow: inset 3px 0 0 $highlight-color;
     }
 
     .macro_desc {
@@ -2025,7 +2097,7 @@ body.retro-mothership-accent-sheet .mosh.sheet {
     .macro_prompt,
     .dialog-content > h4 {
         font-family: $input-label-font;
-        font-size: 0.75rem;
+        font-size: 0.875rem;
         color: $mutted-color;
         text-transform: uppercase;
     }
@@ -2040,6 +2112,14 @@ body.retro-mothership-accent-sheet .mosh.sheet {
         @include retro-check;
     }
 
+    // Round, so a single choice doesn't read as a list of checkboxes
+    input[type='radio'] {
+        &,
+        &:checked::before {
+            border-radius: 50%;
+        }
+    }
+
     .form-footer button {
         @include retro-button;
         justify-content: center;
@@ -2052,6 +2132,13 @@ body.retro-mothership-accent-sheet .mosh.sheet {
 
     .form-footer button[data-action='action_disadvantage'] {
         --outcome-color: #{$failure-color};
+    }
+
+    // Normal is the default roll (focused by the module script, so Enter rolls it): the
+    // bright frame marks it as the one to take
+    .form-footer button[data-action='action_normal'] {
+        border-color: $highlight-color;
+        box-shadow: inset 0 0 0 1px $highlight-color;
     }
 
     .form-footer button[data-action='action_advantage'],

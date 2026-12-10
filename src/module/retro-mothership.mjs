@@ -306,6 +306,8 @@ Hooks.on('renderMothershipActorSheet', function (app, html) {
     });
     _openItemsFromNames(app, html);
     _markEmptyLists(html[0]);
+    _markEmptyTexts(html[0]);
+    _labelPairedValues(html[0]);
 });
 
 Hooks.on('renderMothershipCreatureSheet', function (app, html) {
@@ -317,6 +319,8 @@ Hooks.on('renderMothershipCreatureSheet', function (app, html) {
     });
     _openItemsFromNames(app, html);
     _markEmptyLists(html[0]);
+    _markEmptyTexts(html[0]);
+    _labelPairedValues(html[0]);
 });
 
 Hooks.on('renderMothershipShipSheet', function (app, html) {
@@ -367,6 +371,68 @@ function _markEmptyLists(root) {
         list.dataset.empty = placeholder;
     }
 }
+
+/**
+ * Text tabs with nothing written (biography, notes...) get the placeholder of the empty
+ * lists, drawn by the stylesheet from `data-empty`.
+ */
+function _markEmptyTexts(root) {
+    const placeholder = game.i18n.localize('RETRO_MOTHERSHIP.EmptyText');
+
+    for (const content of root.querySelectorAll('.sheet-body .editor-content')) {
+        if (content.textContent.trim() || content.querySelector('img, table, iframe')) continue;
+        content.dataset.empty = placeholder;
+    }
+}
+
+/**
+ * What each of the two values next to a status label is, keyed by the field of the first
+ * one. Only health and wounds are current / maximum: stress has its minimum next to it,
+ * and armor its damage reduction.
+ */
+const PAIRED_VALUES = {
+    'system.health.value': ['Current', 'Maximum'],
+    'system.hits.value': ['Current', 'Maximum'],
+    'system.other.stress.value': ['Current', 'Minimum'],
+    armor: ['ArmorPoints', 'DamageReduction'],
+};
+
+/**
+ * Name the two values of each status row (health, wounds, stress, armor) in a tooltip, as
+ * the sheet only shows them side by side.
+ */
+function _labelPairedValues(root) {
+    for (const row of root.querySelectorAll('.resource.minmaxtopstat')) {
+        const label = row.querySelector('.resource-label');
+        const key = label?.classList.contains('armor-roll') ? 'armor' : label?.htmlFor;
+        const names = PAIRED_VALUES[key];
+        const values = row.querySelectorAll('.minmaxwrapper > :not(.slant)');
+        if (!names || values.length !== 2) continue;
+
+        values.forEach((value, i) => {
+            const name = game.i18n.localize(`RETRO_MOTHERSHIP.Values.${names[i]}`);
+            value.dataset.tooltip = name;
+            value.setAttribute('aria-label', `${label.textContent.trim()}: ${name}`);
+        });
+    }
+}
+
+/**
+ * Roll dialogs focus Advantage, the first of their buttons, so Enter rolled with
+ * advantage. Focus Normal instead, the roll to take unless something says otherwise.
+ */
+Hooks.on('renderDialogV2', function (app, element) {
+    if (!element.classList.contains('macro-popup-dialog')) return;
+
+    const normal = element.querySelector('.form-footer button[data-action="action_normal"]');
+    if (!normal) return;
+
+    for (const button of element.querySelectorAll('.form-footer button')) {
+        button.autofocus = button === normal;
+    }
+    // After the dialog's own focus on render
+    requestAnimationFrame(() => normal.focus());
+});
 
 Hooks.on('renderDLActorGenerator', function (app) {
     _applyInitialSheetSize(app, MOTHERSHIP_SHEET_SIZES.DLActorGenerator);

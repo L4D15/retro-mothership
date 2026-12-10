@@ -27,8 +27,16 @@
             }
         ]
     },
-    "esmodules": ["retro-mothership.bundle.mjs"],
-    "styles": ["retro-mothership.css"],
+    "esmodules": [
+        "retro-mothership.bundle.mjs"
+    ],
+    "styles": [
+        "fonts/blinker/blinker.css",
+        "fonts/ibm-plex-mono/ibm-plex-mono.css",
+        "fonts/orbitron/orbitron.css",
+        "fonts/vt323/vt323.css",
+        "retro-mothership.css"
+    ],
     "languages": [
         {
             "lang": "en",
@@ -43,8 +51,14 @@
     ],
     "flags": {
         "hotReload": {
-            "extensions": ["css", "html", "json"],
-            "paths": ["."]
+            "extensions": [
+                "css",
+                "html",
+                "json"
+            ],
+            "paths": [
+                "."
+            ]
         }
     },
     "manifest": "https://github.com/L4D15/retro-mothership/releases/latest/download/module.json",

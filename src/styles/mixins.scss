@@ -122,15 +122,18 @@
     );
 }
 
-// Inverted label box: light background with dark uppercase text
+// Title of a block (card headers, ship areas...): bright uppercase text over a line. Not
+// filled: a light bar outshone the values it was naming.
 @mixin label-box {
     font-family: $input-label-font;
     font-weight: bold;
-    background: $terminal-color;
-    color: $input-label-color-inverse;
+    letter-spacing: 0.06em;
+    background: none;
+    color: $highlight-color;
     text-transform: uppercase;
     border: none;
-    border-radius: $input-border-radius;
+    border-bottom: $frame-border;
+    border-radius: 0;
     margin: 0;
 }
 
@@ -203,6 +206,9 @@
     color: $accent-value-color;
     font-family: $number-font;
     font-weight: $number-weight;
+    // Monospaced digits are wide: three of them would touch the edges of the narrowest
+    // boxes (creature health)
+    letter-spacing: -0.04em;
     text-align: center;
     padding: 0;
     margin: 0;
@@ -218,8 +224,8 @@
 @mixin vertical-field-label {
     @include field-label;
     padding: 0.1rem 0;
-    font-size: 0.65rem;
-    line-height: 13px;
+    font-size: 0.8rem;
+    line-height: 15px;
     text-align: left;
 }
 
@@ -254,7 +260,9 @@
     justify-content: start;
     height: 26px;
     padding: 0;
-    font-size: 0.75rem;
+    font-size: 0.9rem;
+    // The pixel font is spaced already: the longest labels (intellect) fit their column
+    letter-spacing: 0;
     text-align: left;
     position: static;
     width: 100%;
@@ -295,7 +303,8 @@
     display: block;
     justify-self: stretch;
     padding-right: 0.5rem;
-    font-size: 0.75rem;
+    font-size: 0.9rem;
+    letter-spacing: 0;
     text-align: left;
     margin: 0;
     position: static;
@@ -391,6 +400,17 @@
     &:hover,
     &:focus {
         outline-color: $highlight-color;
+    }
+}
+
+// Row actions (send to chat, edit, delete) hidden until their row is hovered or focused,
+// see the rows using it. Always shown on touch screens, which can't hover.
+@mixin on-demand-controls {
+    opacity: 0;
+    transition: opacity 0.15s;
+
+    @media (hover: none) {
+        opacity: 1;
     }
 }
 

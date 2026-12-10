@@ -40,6 +40,14 @@
             "Saves": "Saves",
             "Status": "Status",
             "Description": "Description"
+        },
+        "EmptyText": "Nothing written",
+        "Values": {
+            "Current": "Current",
+            "Maximum": "Maximum",
+            "Minimum": "Minimum",
+            "ArmorPoints": "Armor points",
+            "DamageReduction": "Damage reduction"
         }
     }
 }

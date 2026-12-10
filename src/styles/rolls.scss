@@ -34,6 +34,10 @@
         #{$checked-total} {
             text-shadow: 0 0 6px var(--outcome-color);
 
+            @include effect-subtle(glow) {
+                text-shadow: 0 0 3px var(--outcome-color);
+            }
+
             @include effect-off(glow) {
                 text-shadow: none;
             }

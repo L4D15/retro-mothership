@@ -9,8 +9,18 @@ $terminal-color-inverse: #242731;
 // Colors
 $main-color: #000;
 
+// Font roles, the same as Retro - Dark Theme, one job each:
+//  - retro: an old terminal's pixel font, condensed, for titles, headings and labels
+//  - display: the screen of the terminal, unused for now
+//  - ui: the interface and buttons
+//  - terminal: console and body text, inputs and numbers
+$font-display: 'Orbitron', 'Blinker', sans-serif;
+$font-ui: 'Blinker', sans-serif;
+$font-terminal: 'IBM Plex Mono', monospace;
+$font-retro: 'VT323', 'IBM Plex Mono', monospace;
+
 // General UI
-$ui-font: 'Blinker', monospace;
+$ui-font: $font-ui;
 $ui-header-background-color: #242731;
 $ui-background-color: #000;
 $ui-main-color: #ddd;
@@ -30,13 +40,13 @@ $accent-border: 1px solid $accent-color;
 $active-border: 1px solid $highlight-color;
 $disabled-border: 1px dashed $terminal-color;
 
-$text-main-font: 'Blinker', sans-serif;
+$text-main-font: $font-ui;
 $text-main-size: 1rem;
 $text-line-height: 1.2rem;
-$text-secondary-font: 'IBM Plex Mono', monospace;
+$text-secondary-font: $font-terminal;
 
 // Body text in system sheets (descriptions, abilities, notes...), same as their inputs
-$sheet-text-font: 'IBM Plex Mono', monospace;
+$sheet-text-font: $font-terminal;
 $sheet-text-size: 0.8rem;
 $sheet-text-line-height: 1.2rem;
 
@@ -45,35 +55,36 @@ $journal-background: #000;
 $journal-text-color: #aaa;
 
 $title-top-color: #af1c1c;
-$title-top-font: 'Orbitron', monospace;
+$title-top-font: $font-retro;
 
 $journal-sidebar-background: #000000d1;
 $journal-header-background: #000;
-$journal-title-font: 'Kosugi', monospace;
+// Titles inside sheets and cards: ability names, roll outcomes...
+$journal-title-font: $font-retro;
 $journal-title-color: #fff;
 
 $title-h1-color: #fff;
-$title-h1-font: 'Orbitron';
+$title-h1-font: $font-retro;
 $title-h1-size: 1.6rem;
 $title-h1-weight: bold;
 
 $title-h2-color: #fff;
-$title-h2-font: 'IBM Plex Mono';
+$title-h2-font: $font-retro;
 $title-h2-size: 1.3rem;
 $title-h2-weight: bold;
 
 $title-h3-color: #af1c1c;
-$title-h3-font: 'IBM Plex Mono';
+$title-h3-font: $font-retro;
 $title-h3-size: 1.1rem;
 $title-h3-weight: bold;
 
 $title-h4-color: #fff;
-$title-h4-font: 'IBM Plex Mono';
+$title-h4-font: $font-retro;
 $title-h4-size: 1rem;
 $title-h4-weight: normal;
 
 $title-h5-color: #fff;
-$title-h5-font: 'Blinker';
+$title-h5-font: $font-retro;
 $title-h5-size: 0.9rem;
 $title-h5-weight: bold;
 
@@ -89,11 +100,12 @@ $success-color: #3ddc6b;
 $failure-color: #ff4545;
 
 // Inputs
-$input-label-font: 'Kosugi', sans-serif;
+// Field labels sit in narrow columns next to their boxes: the narrow ui font fits
+$input-label-font: $font-retro;
 $input-label-color: $terminal-color;
 $input-label-color-inverse: $terminal-color-inverse;
 $input-background-color: #242731;
-$input-text-font: 'IBM Plex Mono', sans-serif;
+$input-text-font: $font-terminal;
 $input-text-color: $terminal-color;
 $input-border: 1px solid $terminal-color;
 $input-border-radius: 0px;
@@ -116,9 +128,9 @@ $scrollbar-border-color: #ddd;
 $table-border: 1px solid #242731;
 $table-header-background: $terminal-color;
 $table-row-strip-color: #171619;
-$table-header-font: 'Kosugi', sans-serif;
+$table-header-font: $font-retro;
 $table-header-color: $terminal-color-inverse;
-$table-body-font: 'IBM Plex Mono', monospace;
+$table-body-font: $font-terminal;
 $table-body-color: #fff;
 
 // Quotes
@@ -129,12 +141,12 @@ $quote-border-color: #af1c1c;
 // Buttons
 $button-background-color: $main-color;
 $button-text-color: #fff;
-$button-text-font: 'Kosugi', monospace;
+$button-text-font: $font-ui;
 $button-border: 1px solid $main-color;
 $button-border-radius: 0px;
 
 // Numbers
-$number-font: 'Kosugi', serif;
+$number-font: $font-terminal;
 $number-weight: bold;
 
 // Chat
